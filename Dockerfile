@@ -1,4 +1,4 @@
-FROM golang:1.26.5-alpine3.23 as builder
+FROM golang:1.27.4-alpine3.23 as builder
 ARG tags
 
 # Set destination for COPY
@@ -20,7 +20,7 @@ COPY . .
 
 RUN GO_BUILD_TAGS=${tags} make build
 
-FROM alpine:3.24
+FROM alpine:3.25
 LABEL org.opencontainers.image.source="https://github.com/alexandreLamarre/dlock"
 LABEL org.opencontainers.image.description="Reliable & scalable distributed locking, scheduling and synchronization"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
